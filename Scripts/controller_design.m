@@ -6,7 +6,7 @@
 %
 clear; close all; clc;
 
-Kp = 36;  Ke = 4.46;
+Kp = -36;  Ke = 4.46;
 
 %% LQ design on the identified model
 
@@ -15,7 +15,7 @@ pasta = fileparts(mfilename('fullpath'));
 addpath(fullfile(pasta, '..', 'Datasets'));
 
 model_file = 'modelo_estado.mat'; % Imported from identification.m (PATH)
-R = 100;                            
+R = 250;                            
 R_locus = logspace(-4, 6, 80); % Necessary log curve for the root-locus    
 R_cmp = [1 10 100 1000]; % Used for comparison between actuator weights         
 r_amp = 10;                       
