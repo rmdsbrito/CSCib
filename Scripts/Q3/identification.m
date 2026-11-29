@@ -172,6 +172,13 @@ ficheiro_ident = 'PRBS_0.8v_0.4f.mat';
 ficheiro_valid = 'SW_1v_0.4f.mat';
 t_descarta = 10; %[s]
 
+% Config of the output files
+scriptFolder = fileparts(mfilename('fullpath'));
+outputFolder = fullfile(scriptFolder, 'Output');
+if ~exist(outputFolder, 'dir')
+    mkdir(outputFolder);
+end
+
 % Parameters to be iterated
 lista_af = [0.6 0.7 0.8 0.9]; % filter poles (changing the cutoff frequency)
 lista_ts = [1 2]; % sampling times
@@ -244,7 +251,8 @@ fprintf('  af    Ts[s]  na  nb  nc | fit ident [%%] | fit valid [%%]\n');
 fprintf('------------------------------------------------------------\n');
 fprintf(' %.2f   %.3f  %2d  %2d  %2d | %13.1f | %12.1f\n', res(1:n_show, :)');
 fprintf('(%d unstable iterations)\n', n_instaveis);
-save('fits_L7.mat', 'res');
+
+save(fullfile(scriptFolder, 'fits_L7.mat'), 'res');
 
 % Final model
 Ts_f = Ts * dec_f;
@@ -280,8 +288,7 @@ fprintf('Open-loop poles:\n'); disp(eig(A));
 fprintf('Open-loop pole magnitudes:\n'); disp(abs(eig(A)));
 fprintf('Zeros:\n');
 disp(tzero(sys));
-scriptFolder = fileparts(mfilename('fullpath'));
-save(fullfile(scriptFolder, 'modelo_estado.mat'), 'A', 'B', 'C', 'D', 'Ts_f', 'af_f', 'dec_f', ...
+save(fullfile(outputFolder, 'modelo_estado.mat'), 'A', 'B', 'C', 'D', 'Ts_f', 'af_f', 'dec_f', ...
      'na_f', 'nb_f', 'nc_f', 'nk', 'Kp', 'Ke');
 
 % Graphs for Q3
@@ -297,13 +304,6 @@ f4 = figure('Name', 'Step');
 step(sys, 0:Ts_f:5); grid on;
 xlabel('Time'); ylabel('Angle [deg]');
 title('Open-loop step response of the model (u = 1 V)');
-
-% Config of the output files
-scriptFolder = fileparts(mfilename('fullpath'));
-outputFolder = fullfile(scriptFolder, 'Output');
-if ~exist(outputFolder, 'dir')
-    mkdir(outputFolder);
-end
 
 % Saving in Output
 saveas(f1, fullfile(outputFolder, 'L7_validation.png'));
