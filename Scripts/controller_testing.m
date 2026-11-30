@@ -27,16 +27,15 @@ Kp = -36;  Ke = 4.46;
 
 model_file = 'modelo_estado.mat';  % saved by L7
 Qw_gain  = 100;                    % Qw = Qw_gain * I
-r_amp    = 20;                     % [deg] reference step
+r_amp    = 75;                     % [deg] reference step
 t_end    = 5;                      % [s] time shown after the step
-sigma_v  = 0.05;                    % [deg] simulated measurement noise (with 0 the estimator is
+sigma_v  = 0.05;                   % [deg] simulated measurement noise (with 0 the estimator is
                                    %       perfect and Rv has no visible effect)
 tau_pf   = 0.2;                    % [s] time constant of the reference low-pass (match your Simulink filter)
 u_limit  = 3;                      % [V] limit agreed with the staff (warning only)
-bias_theta = 10;
 
 % Case used for 'plant' and 'save'
-R_run = 100;  Rv_run = 1;  pf_run = 1;
+R_run = 250;  Rv_run = 1;  pf_run = 0;
  
 % The three L11 series (baseline = R0, Rv0)
 R0 = 100;  Rv0 = 1;
