@@ -1,4 +1,4 @@
-%% controller_design.m  -  L8: LQ design on the identified model
+%% controller_design.m  -  L8-L10: LQ design on the identified model
 %
 % This script requires the script modelo_estado.mat generated using
 % identification.m, which contains the state space model A, B, C and D
