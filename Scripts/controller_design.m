@@ -6,7 +6,7 @@
 %
 clear; close all; clc;
 
-Kp = -36;  Ke = 4.46;
+Kp = -36;  Ke = 4.57;
 
 %% LQ design on the identified model
 
@@ -63,16 +63,19 @@ end
 figure('Name', 'Root-square locus (R)');
 hold on;
 th = linspace(0, 2 * pi, 200);
-plot(cos(th), sin(th), 'k--');                       % unit circle
+h1 = plot(cos(th), sin(th), 'k--');                       % unit circle
 for j = 1:n
-    scatter(real(E(:, j)), imag(E(:, j)), 15, log10(R_locus), 'filled');
+    h2 = scatter(real(E(:, j)), imag(E(:, j)), 15, log10(R_locus), 'filled');
 end
-plot(real(eig(A)), imag(eig(A)), 'kx', 'MarkerSize', 10, 'LineWidth', 1.5);   % open loop
-plot(real(e_cl), imag(e_cl), 'ro', 'MarkerSize', 8, 'LineWidth', 1.5);        % chosen R
-axis equal; grid on;
+h3 = plot(real(eig(A)), imag(eig(A)), 'kx', 'MarkerSize', 10, 'LineWidth', 1.5);   % open loop
+h4 = plot(real(e_cl), imag(e_cl), 'ro', 'MarkerSize', 8, 'LineWidth', 1.5);        % chosen R
+axis equal;
+xlim([-1 1]);
+ylim([-1 1]);
+grid on;
 xlabel('Real part'); ylabel('Imaginary part');
 cb = colorbar;  ylabel(cb, 'log_{10}(R)');
-legend('unit circle', 'locus', 'open-loop poles', sprintf('closed loop, R = %g', R));
+legend([h1, h2, h3, h4], 'unit circle', 'locus', 'open-loop poles', sprintf('closed loop, R = %g', R), 'Location', 'best');
 title('Closed-loop poles as R varies');
 
 % Simulation of the state feedback for several R ----------------------
@@ -151,16 +154,19 @@ end
 figure('Name', 'Observer root-square locus (Rv)');
 hold on;
 th = linspace(0, 2 * pi, 200);
-plot(cos(th), sin(th), 'k--');                                  % unit circle
+h1 = plot(cos(th), sin(th), 'k--');                                  % unit circle
 for j = 1:n
-    scatter(real(E(:, j)), imag(E(:, j)), 15, log10(Rv_locus), 'filled');
+    h2 = scatter(real(E(:, j)), imag(E(:, j)), 15, log10(Rv_locus), 'filled');
 end
-plot(real(eig(A)), imag(eig(A)), 'kx', 'MarkerSize', 10, 'LineWidth', 1.5);   % open loop
-plot(real(e_obs), imag(e_obs), 'ro', 'MarkerSize', 8, 'LineWidth', 1.5);      % chosen Rv
-axis equal; grid on;
+h3 = plot(real(eig(A)), imag(eig(A)), 'kx', 'MarkerSize', 10, 'LineWidth', 1.5);   % open loop
+h4 = plot(real(e_obs), imag(e_obs), 'ro', 'MarkerSize', 8, 'LineWidth', 1.5);      % chosen Rv
+axis equal;
+xlim([-1 1]);
+ylim([-1 1]);
+grid on;
 xlabel('Real part'); ylabel('Imaginary part');
 cb = colorbar;  ylabel(cb, 'log_{10}(R_v)');
-legend('unit circle', 'locus', 'open-loop poles', sprintf('observer, R_v = %g', Rv));
+legend([h1, h2, h3, h4], 'unit circle', 'locus', 'open-loop poles', sprintf('observer, R_v = %g', Rv), 'Location', 'best');
 title('Observer poles as R_v varies');
 
 % Simulation of the Full LQG loop -----------------------------------------

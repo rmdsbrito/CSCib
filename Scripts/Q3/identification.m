@@ -12,7 +12,7 @@ clear; close all; clc;
 folder = fileparts(mfilename('fullpath'));
 addpath(fullfile(folder, '..', 'Datasets'));
 % Datasets to verify the model
-dataset = {'L04_1v_good_v.mat', 'L04_1.25v.mat', 'PRBS_0.8v_0.4f.mat'};  
+dataset = {'L04_1v_good_v.mat', 'L04_1.25v.mat', 'PRBS_0.8v_0.4f.mat', 'L04_2v.mat', 'SW_0.2v_0.4f.mat'};  
 Ts = 0.02;        
 col_u = 1;        
 col_theta = 2;    
@@ -35,12 +35,18 @@ for k = 1:numel(dataset)
 
     % Graphs
     figure('Name', dataset{k});
-    subplot(3,1,1); plot(t, sigs(:, col_u)); grid on;
+
+    subplot(3,1,1);
+    plot(t, sigs(:, col_u)); grid on;
     title(dataset{k}, 'Interpreter', 'none');
     xlabel('Time [s]'); ylabel('u [V]');
-    subplot(3,1,2); plot(t, sigs(:, col_theta)); grid on;
+
+    subplot(3,1,2);
+    plot(t, sigs(:, col_theta)); grid on;
     xlabel('Time [s]'); ylabel('\theta_e [V]');
-    subplot(3,1,3); plot(t, sigs(:, col_alpha)); grid on;
+
+    subplot(3,1,3);
+    plot(t, sigs(:, col_alpha)); grid on;
     xlabel('Time [s]'); ylabel('\alpha_e [V]');
     
 end
