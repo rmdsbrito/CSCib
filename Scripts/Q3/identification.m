@@ -317,10 +317,38 @@ saveas(f2, fullfile(outputFolder, 'L7_poles_zeros.png'));
 saveas(f3, fullfile(outputFolder, 'L7_bode.png'));
 saveas(f4, fullfile(outputFolder, 'L7_step.png'));
 
+% Effect of the filter pole af (data vs model) ---------------------------
+af_plot = [0 lista_af];
+n_af    = numel(af_plot);
+res_af  = NaN(n_af, 2);                      % [fit ident, fit valid]
+Tv = cell(1, n_af);  Yv = cell(1, n_af);
 
+f5 = figure('Name', 'Effect of the filter: data vs model');
+for i = 1:n_af
+    [~, u_i, y_i]     = loading(ficheiro_ident, col_u, col_theta, col_alpha, ...
+        Kp, Ke, af_plot(i), t_descarta);
+    [t_p, u_p, y_p]   = loading(ficheiro_valid, col_u, col_theta, col_alpha, ...
+        Kp, Ke, af_plot(i), t_descarta);
+    Tv{i} = t_p;  Yv{i} = y_p;
 
+    th_p = armax(iddata(y_i, u_i, Ts), [na_f nb_f nc_f nk], opt);
+    if all(abs(roots(th_p.A)) < 1)           % only stable models get a fit
+        ys_p = filter(th_p.B, th_p.A, u_p);
+        res_af(i, :) = [fit(y_i, filter(th_p.B, th_p.A, u_i)), fit(y_p, ys_p)];
+        ttl = sprintf('af = %g | validation fit %.1f %%', af_plot(i), res_af(i, 2));
+    else
+        ys_p = NaN(size(u_p));
+        ttl  = sprintf('af = %g | unstable model', af_plot(i));
+    end
 
-
+    figure(f5);
+    subplot(ceil(n_af / 2), 2, i);
+    plot(t_p, y_p, t_p, ys_p); grid on;
+    xlabel('Time [s]'); ylabel('differentiated angle [deg]');
+    xlim([15, 16.5])
+    title(ttl);
+    if i == 1, legend('data (validation)', 'model'); end
+end
 
 % function to load the files and process the signals
 function [tt, u, yf] = loading(file, col_u, col_theta, col_alpha, Kp, Ke, af, t_dis)
@@ -347,5 +375,4 @@ function [tt, u, yf] = loading(file, col_u, col_theta, col_alpha, Kp, Ke, af, t_
     yf = yf(idx);
     u = utrend(idx) - mean(utrend(idx));
 end
-
 
